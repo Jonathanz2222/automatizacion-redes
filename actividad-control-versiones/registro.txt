@@ -9,3 +9,7 @@ Integrantes:
 - Jonathan De Jesus De Luna Garcia
 - Joshua Garcia Huerta
 - Victor Martinez Curiel
+
+Versión 2
+Git permite conservar un historial de cambios y recuperar
+versiones anteriores de los archivos.
