@@ -3,7 +3,16 @@ import json
 from pathlib import Path
 from flask import Flask, jsonify, request
 
+from flask import Flask, jsonify, request
+
 app = Flask(__name__)
+
+@app.errorhandler(405)
+def metodo_no_permitido(error):
+    return jsonify({
+        "error": "Metodo no permitido",
+        "mensaje": "El metodo HTTP utilizado no esta permitido en este endpoint"
+    }), 405
 
 # Ubicacion del archivo JSON
 RUTA_DATOS = (
