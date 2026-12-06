@@ -1,75 +1,135 @@
-# Avance del proyecto integrador
+# Sistema de automatización y gestión de dispositivos de red
 
-## 1. Práctica 1: Mi estación de automatización de redes
+## 1. Nombre del sistema
 
-**Estado:** Completada.
+**Sistema de automatización y gestión de dispositivos de red.**
 
-### Propósito
+## 2. Problema que busca resolver
 
-Configurar un entorno colaborativo e instalar las herramientas necesarias para la automatización de redes, documentando su instalación y verificación.
+La administración de dispositivos de red puede resultar complicada cuando la información se registra manualmente y no existe un medio centralizado para consultarla y actualizarla. Esto puede ocasionar desorganización, pérdida de información y dificultades para mantener un control de los equipos.
 
-### Herramientas instaladas y configuración
+El sistema busca solucionar este problema mediante una herramienta que permite administrar los dispositivos de red de forma organizada.
 
-- **Entorno de desarrollo:** Python 3, VS Code y un entorno virtual configurado.
-- **Control de versiones y utilidades:** Git, con usuario y correo configurados, GitHub, Postman, OpenConnect y Docker.
-- **Laboratorio virtual:** VMware Workstation Pro con la máquina virtual GNS3 VM integrada a GNS3 GUI.
+## 3. Objetivo general
 
-### Verificación del entorno
+Desarrollar un sistema basado en Python y una API REST que permita registrar, consultar, actualizar y eliminar información de dispositivos de red, facilitando su administración y almacenamiento mediante archivos JSON.
 
-Se verificó el correcto funcionamiento de:
+## 4. Arquitectura y componentes
 
-- Python 3.
-- Ejecuciones de código en VS Code mediante `hola_mundo.py`.
-- Vinculación del repositorio con GitHub.
-- Contenedores Docker.
-- Integración de la GNS3 VM con GNS3 GUI.
+El sistema utiliza una arquitectura cliente-servidor. El cliente realiza solicitudes HTTP a la API REST desarrollada con Flask, que procesa las operaciones y consulta o modifica la información almacenada en un archivo JSON.
 
----
+Sus principales componentes son:
 
-## 2. Práctica 2: Construcción de la red simulada en GNS3
+- **Cliente:** herramienta que envía solicitudes a la API, como Postman.
+- **API REST:** recibe y procesa las solicitudes HTTP.
+- **Servidor Flask:** ejecuta la aplicación desarrollada en Python.
+- **Almacenamiento JSON:** conserva los registros de los dispositivos.
+- **Topología de red:** representa la organización y conexión de los dispositivos mediante GNS3.
 
-**Estado:** Completada.
+## 5. Herramientas utilizadas
 
-### Infraestructura construida
+- **Python:** lenguaje de programación utilizado para desarrollar la lógica del sistema.
+- **Flask:** framework utilizado para crear la API REST.
+- **JSON:** formato empleado para almacenar la información de los dispositivos.
+- **GNS3:** herramienta para diseñar y representar la topología de red.
+- **Postman:** herramienta para realizar y comprobar solicitudes a la API.
+- **Visual Studio Code:** editor utilizado para desarrollar el proyecto.
+- **Git y GitHub:** herramientas para el control de versiones y almacenamiento del código fuente.
 
-- **Topología 1:** Red básica de Capa 2 compuesta por dos hosts virtuales (VPCS) conectados a través de un switch Ethernet básico.
+## 6. Instrucciones de instalación y ejecución
 
-- **Topología 2:** Red de laboratorio de Capa 3 estructurada con dos routers Cisco (IOSv) y un switch multicapa (IOSvL2).
+### Requisitos previos
 
-- **Direccionamiento IP:** Asignación de direcciones IP estáticas en las interfaces de red de hosts y routers, así como en interfaces virtuales (VLAN 1 y Loopback 0).
+- Tener instalado Python.
+- Tener instalado Visual Studio Code.
+- Contar con el proyecto descargado o clonado desde GitHub.
 
-- **Conectividad:** Verificación de conectividad de red punto a punto mediante pruebas de `ping` exitosas entre hosts y entre routers.
+### Instalación
 
-- **Protocolo de enrutamiento:** Habilitación y configuración del protocolo dinámico OSPF en el Área 0 entre los routers.
+1. Abrir la carpeta del proyecto en Visual Studio Code.
+2. Abrir una terminal dentro del proyecto.
+3. Crear un entorno virtual:
 
-- **Verificación:** Validación de la vecindad OSPF mediante `show ip ospf neighbor` y análisis de la tabla de enrutamiento mediante `show ip route`.
+```powershell
+python -m venv .venv
+```
 
-### Próximo paso
+4. Activar el entorno virtual:
 
-Desarrollo e integración de scripts en Python, APIs y herramientas para la automatización de tareas sobre la infraestructura de red virtualizada.
-===
-## 3. Práctica 3: Primer programa de Python para representar información de dispositivos
+```powershell
+.venv\Scripts\Activate
+```
 
-**Estado:** Completada.
+5. Instalar Flask:
 
-### Programa desarrollado
+```powershell
+python -m pip install Flask
+```
 
-- **Representación de dispositivos:** Creación de diccionarios en Python para almacenar información de dos routers (R1 y R2) y un switch (SW1).
+Si el proyecto cuenta con el archivo `requirements.txt`, también se pueden instalar las dependencias mediante:
 
-- **Información registrada:** Almacenamiento del nombre, tipo de dispositivo, dirección IP, dirección Loopback, interfaz, ubicación, marca y estado de funcionamiento.
+```powershell
+python -m pip install -r requirements.txt
+```
 
-- **Organización de datos:** Uso de una lista llamada `dispositivos` para agrupar los equipos y facilitar su procesamiento.
+### Ejecución
 
-- **Procesamiento:** Implementación de un ciclo `for` para recorrer la lista y mostrar la información de cada dispositivo mediante `print()`.
+Iniciar el servidor con el siguiente comando:
 
-- **Verificación de estado:** Uso de una condición `if/else` para distinguir entre dispositivos activos y fuera de servicio.
+```powershell
+python src/api/app.py
+```
 
-- **Función:** Creación de `mostrar_dispositivo()` para reutilizar las instrucciones de visualización y comprobación del estado de los equipos.
+La API estará disponible en:
 
-- **Pruebas:** Verificación del funcionamiento del programa, incluyendo la modificación temporal del estado de SW1 y la restauración de su valor original.
+```text
+http://127.0.0.1:5001
+```
 
-- **Documentación:** Registro del propósito, conceptos utilizados, dispositivos representados, evidencias, problemas y soluciones, y conclusión en `docs/practica-03/README.md`.
+Se utiliza el puerto 5001 para evitar conflictos con el puerto 5000.
 
-### Próximo paso
+## 7. Descripción de los scripts y archivos principales
 
-Desarrollo de programas en Python que permitan procesar información de la infraestructura de red, realizar consultas sobre dispositivos y avanzar hacia la automatización de tareas de administración y verificación de la red simulada en GNS3.
+- **`src/api/app.py`:** contiene la aplicación Flask, define los endpoints de la API, procesa las solicitudes HTTP, valida los datos y ejecuta las operaciones CRUD.
+- **`data/dispositivos.json`:** almacena la información de los dispositivos de red en formato JSON.
+- **`src/gestion_datos.py`:** contiene funciones para cargar, buscar y validar información de los dispositivos.
+- **`tests/test_gestion_datos.py`:** contiene pruebas unitarias para comprobar el funcionamiento de las funciones de gestión de datos.
+
+## 8. Endpoints de la API
+
+La API cuenta con los siguientes endpoints:
+
+| Método HTTP | Endpoint | Función |
+|---|---|---|
+| GET | `/` | Comprueba el funcionamiento de la API. |
+| GET | `/api/dispositivos` | Consulta todos los dispositivos registrados. |
+| GET | `/api/dispositivos/<id>` | Consulta un dispositivo mediante su ID. |
+| POST | `/api/dispositivos` | Registra un nuevo dispositivo. |
+| PUT | `/api/dispositivos/<id>` | Actualiza la información de un dispositivo. |
+| DELETE | `/api/dispositivos/<id>` | Elimina un dispositivo mediante su ID. |
+
+## 9. Pruebas realizadas
+
+Se utiliza Postman para comprobar el funcionamiento de los endpoints y verificar las operaciones CRUD.
+
+Las pruebas contemplan:
+
+1. Consultar todos los dispositivos.
+2. Consultar un dispositivo mediante su ID.
+3. Registrar un nuevo dispositivo.
+4. Actualizar los datos de un dispositivo.
+5. Eliminar un dispositivo.
+6. Consultar un ID inexistente.
+7. Enviar información con campos obligatorios incompletos.
+8. Enviar información con formato JSON inválido.
+9. Utilizar un método HTTP no permitido.
+
+También se contemplan pruebas unitarias mediante `unittest` para comprobar las funciones de gestión y validación de datos.
+
+## 10. Resultados y conclusiones
+
+El desarrollo del sistema permitió implementar una API REST para administrar dispositivos de red mediante operaciones CRUD. Se estableció la comunicación entre las solicitudes HTTP y el almacenamiento de información en formato JSON.
+
+Las pruebas permiten evaluar tanto las operaciones principales como el manejo de errores mediante códigos de respuesta HTTP.
+
+En conclusión, el proyecto proporciona una solución básica para organizar y administrar dispositivos de red, aplicando conocimientos de programación en Python, servicios web, almacenamiento de datos, pruebas de software y administración de redes.
