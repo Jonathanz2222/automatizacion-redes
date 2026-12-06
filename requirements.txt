@@ -1,0 +1,3 @@
+
+# Esta práctica utiliza únicamente módulos de la biblioteca estándar de Python.
+# No requiere instalar dependencias externas.
