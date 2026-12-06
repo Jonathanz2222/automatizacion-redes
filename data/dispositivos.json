@@ -1,0 +1,31 @@
+
+[
+    {
+        "id": 1,
+        "nombre": "Router-R1",
+        "tipo": "Router",
+        "ip": "192.168.1.1",
+        "estado": "Activo"
+    },
+    {
+        "id": 2,
+        "nombre": "Switch-S1",
+        "tipo": "Switch",
+        "ip": "192.168.1.2",
+        "estado": "Activo"
+    },
+    {
+        "id": 3,
+        "nombre": "PC-01",
+        "tipo": "Computadora",
+        "ip": "192.168.1.10",
+        "estado": "Activo"
+    },
+    {
+        "id": 4,
+        "nombre": "PC-02",
+        "tipo": "Computadora",
+        "ip": "192.168.1.20",
+        "estado": "Inactivo"
+    }
+]
